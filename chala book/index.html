@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>とある科学の機械人形 キャラクター百科</title>
+<link rel="manifest" href="manifest.json">
+<style>
+/* 全体設定 */
+/* 基本フォント・背景 */
+body {
+  font-family: "ヒラギノ角ゴ","メイリオ",sans-serif;
+  margin: 0;
+  background: #f4f4f4;
+  color: #333;
+}
+
+/* ヘッダー */
+header {
+  background: #fff;
+  padding: 1em 2em;
+  border-bottom: 1px solid #ccc;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+header h1 {
+  margin: 0;
+  font-size: 1.6em;
+}
+
+/* コンテナ・ナビ・メイン */
+.container {
+  display: flex;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+nav {
+  width: 220px;
+  background: #fafafa;
+  border-right: 1px solid #ddd;
+  padding: 1em;
+  position: sticky;
+  top: 70px;
+  height: calc(100vh - 70px);
+  overflow-y: auto;
+}
+nav h2 { font-size: 1.2em; margin-top: 0; }
+nav a {
+  display: block;
+  margin: 0.7em 0;       /* 上下の余白を少し増やす */
+  padding: 0.5em 0.3em;  /* タップしやすいように余白追加 */
+  text-decoration: none;
+  color: #0077cc;
+  font-size: 1.1em;      /* 文字もちょっと大きめ */
+  border-radius: 4px;    /* 押した感がわかる丸み */
+  transition: background 0.2s;
+}
+
+nav a:hover, nav a:active {
+  background: #e0f0ff;   /* タップ時に色が変わる */
+}
+
+main { flex: 1; padding: 2em; }
+
+nav h2 {
+  margin-top: 1.2em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid #ccc;
+}
+
+nav h2:first-child {
+  margin-top: 0;
+}
+
+/* キャラクターカード・設定カード */
+.char-card, .setting-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 1.5em;
+  margin-bottom: 2em;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.char-card img {
+  float: left;
+  width: 120px;
+  height: 120px;
+  margin-right: 1em;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.char-card h2, .setting-card h2 {
+  margin-top: 0;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.3em;
+  font-size: 1.3em;
+}
+
+.char-card h3 { margin: 1em 0 0.3em 0; font-size: 1.1em; color: #555; }
+
+/* 戻るボタン */
+a.back-to-top {
+  display: inline-block;
+  margin-top: 1em;
+  font-size: 0.85em;
+  text-decoration: none;
+  color: #0077cc;
+  clear: both;
+}
+
+/* セクション表示制御 */
+main section { display: none; }
+main section:target { display: block; }
+
+
+#at-att {
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+#at-att {
+  background: #111;
+  color: #eee;
+  border: 1px solid #900;
+}
+@keyframes flash {
+  0% { background: #fff; }
+  50% { background: #ff0000; }
+  100% { background: #fff; }
+}
+.flash {
+  animation: flash 0.2s;
+}
+/* At-ATT_発動時：画面全体に影響 */
+#at-att:target ~ * ,
+#at-att:target {
+  animation: glitchFlash 0.15s infinite;
+}
+
+/* 背景＆色反転風 */
+#at-att:target {
+  background: #000 !important;
+  color: #0f0 !important;
+  text-shadow: 0 0 5px #0f0;
+}
+
+/* 全体フィルタ（疑似的な反転） */
+body:has(#at-att:target) {
+  filter: invert(1) hue-rotate(180deg);
+  transition: 0.2s;
+}
+
+/* グリッチ点滅 */
+@keyframes glitchFlash {
+  0% { opacity: 1; transform: translate(0,0); }
+  20% { opacity: 0.8; transform: translate(-2px,2px); }
+  40% { opacity: 1; transform: translate(2px,-2px); }
+  60% { opacity: 0.7; transform: translate(-1px,1px); }
+  80% { opacity: 1; transform: translate(1px,-1px); }
+  100% { opacity: 1; transform: translate(0,0); }
+}
+body:has(#at-att:target) {
+  animation: screenShake 0.1s infinite;
+}
+
+@keyframes screenShake {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(2px,-2px); }
+  50% { transform: translate(-2px,2px); }
+  75% { transform: translate(2px,2px); }
+  100% { transform: translate(0,0); }
+}
+/* ===== At-ATT_発動時：一瞬グリッチ風 ===== */
+#at-att:target {
+  animation: glitchEnter 0.5s ease;
+}
+
+/* 本体の瞬間バグ */
+@keyframes glitchEnter {
+  0% {
+    filter: none;
+    transform: translate(0,0) skew(0deg);
+  }
+
+  10% {
+    filter: invert(1) contrast(3);
+    transform: translate(-6px,3px) skew(-5deg);
+  }
+
+  20% {
+    filter: hue-rotate(120deg);
+    transform: translate(6px,-3px) skew(5deg);
+  }
+
+  30% {
+    filter: blur(3px);
+    transform: translate(-4px,2px);
+  }
+
+  40% {
+    filter: contrast(5) brightness(2);
+    transform: translate(3px,-2px);
+  }
+
+  100% {
+    filter: none;
+    transform: translate(0,0);
+  }
+}
+#at-att:target::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0,0,0,0.3),
+    rgba(0,0,0,0.3) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+  animation: noiseFade 0.4s;
+}
+
+@keyframes noiseFade {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+#at-att:target {
+  animation: glitchEnter 0.5s, shake 0.3s;
+}
+
+@keyframes shake {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(3px,-3px); }
+  50% { transform: translate(-3px,3px); }
+  75% { transform: translate(2px,-2px); }
+  100% { transform: translate(0,0); }
+}
+/* 開いた後の違和感持続 */
+#at-att:target {
+  filter: contrast(1.4) brightness(0.9) saturate(0.7);
+}
+
+/* 画面全体にうっすら影響 */
+body:has(#at-att:target) {
+  background: #0a0a0a;
+  color: #ccc;
+}
+#at-att:target::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 50%,
+    transparent 60%,
+    rgba(0,0,0,0.8) 100%
+  );
+  mix-blend-mode: multiply;
+}
+#at-att:target {
+  animation: subtleGlitch 2s infinite;
+}
+
+@keyframes subtleGlitch {
+  0%   { transform: translate(0,0); }
+  10%  { transform: translate(1px,-1px); }
+  20%  { transform: translate(-1px,1px); }
+  30%  { transform: translate(0,0); }
+  100% { transform: translate(0,0); }
+}
+#at-att:target h2 {
+  color: #fff;
+  text-shadow:
+    0 0 5px red,
+    2px 0 red,
+   -2px 0 cyan;
+}
+
+/* 一部の文字が消える */
+#at-att:target p {
+  opacity: 0.9;
+  letter-spacing: 0.05em;
+}
+#at-att:target details p {
+  animation: textFlicker 1.5s infinite;
+}
+
+@keyframes textFlicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+body:has(#at-att:target) {
+  scroll-behavior: auto;
+}
+#at-att:target p {
+  animation: corruptText 2s infinite;
+}
+
+@keyframes corruptText {
+  0%   { opacity: 1; letter-spacing: normal; }
+  20%  { opacity: 0.8; letter-spacing: 0.2em; }
+  40%  { opacity: 0.3; transform: skewX(10deg); }
+  60%  { opacity: 1; letter-spacing: -0.1em; }
+  80%  { opacity: 0.5; transform: skewX(-10deg); }
+  100% { opacity: 1; }
+}
+body:has(#at-att:target)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(255,0,0,0.05);
+  animation: bloodFlash 3s infinite;
+}
+
+@keyframes bloodFlash {
+  0%, 90%, 100% { opacity: 0; }
+  92% { opacity: 1; }
+  94% { opacity: 0; }
+  96% { opacity: 1; }
+}
+#at-att:target {
+  position: relative;
+}
+
+#at-att:target::before,
+#at-att:target::after {
+  content: attr(id);
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0.5;
+}
+
+#at-att:target::before {
+  color: red;
+  transform: translate(2px,0);
+}
+
+#at-att:target::after {
+  color: cyan;
+  transform: translate(-2px,0);
+}
+body:has(#at-att:target) {
+  scroll-behavior: auto;
+}
+
+#at-att:target ~ * {
+  animation: lagScroll 1s infinite;
+}
+
+@keyframes lagScroll {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+  100% { transform: translateY(0); }
+}
+body:has(#at-att:target)::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center,
+      transparent 20%,
+      rgba(0,0,0,0.95) 80%);
+}
+#at-att:target h2::after {
+  content: "ERROR ERROR ERROR";
+  display: block;
+  font-size: 0.6em;
+  color: red;
+  animation: textFlicker 0.3s infinite;
+}
+/* ===== 禁忌：AT完全侵食（安定版） ===== */
+
+/* ベース：画面全体を覆う */
+.forbidden[open]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999999;
+  pointer-events: none;
+
+  background: rgba(0,0,0,0.9);
+}
+
+/* AT文字本体 */
+.forbidden[open]::after {
+  content:
+    "AT-ATT_ AT-ATT_ AT-ATT_ AT-ATT_ AT-ATT_ AT-ATT_ AT-ATT_ AT-ATT_ "
+    "AT-ATT_ AT-ATT_ AT-ATT_ AT-ATT_ AT-ATT_ AT-ATT_ AT-ATT_ AT-ATT_ "
+    "AT-ATT_ AT-ATT_ AT-ATT_ AT-ATT_ AT-ATT_ AT-ATT_ AT-ATT_ AT-ATT_ "
+    "AT-ATT_ AT-ATT_ AT-ATT_ AT-ATT_ AT-ATT_ AT-ATT_ AT-ATT_ AT-ATT_ ";
+
+  position: fixed;
+  bottom: -100%;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  z-index: 99999999;
+
+  font-family: monospace;
+  font-size: 4vw;
+  font-weight: bold;
+  white-space: pre-wrap;
+
+  color: red;
+
+  animation: riseAT 6s linear infinite,
+             glitchAT 0.08s infinite;
+}
+
+/* 上に流れる */
+@keyframes riseAT {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-150%); }
+}
+
+/* グリッチ */
+@keyframes glitchAT {
+  0% {
+    transform: translate(0,0);
+    text-shadow: 2px 0 red, -2px 0 cyan;
+  }
+  25% {
+    transform: translate(-5px,3px);
+  }
+  50% {
+    transform: translate(5px,-3px);
+  }
+  75% {
+    transform: translate(-3px,-5px);
+  }
+  100% {
+    transform: translate(0,0);
+  }
+}
+
+/* 画面揺れ */
+body:has(.forbidden[open]) {
+  overflow: hidden;
+  animation: screenBreak 0.1s infinite;
+  filter: contrast(1.5) brightness(0.8);
+}
+
+@keyframes screenBreak {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(3px,-3px); }
+  50% { transform: translate(-3px,3px); }
+  75% { transform: translate(2px,-2px); }
+  100% { transform: translate(0,0); }
+}
+/* フェーズ管理 */
+body.phase1 { filter: contrast(1.2); }
+body.phase2 { filter: contrast(2) brightness(0.8); }
+body.phase3 { filter: contrast(3) brightness(0.6) saturate(0.5); }
+body.phase4 { filter: contrast(5) brightness(0.4) invert(1); }
+
+/* フェーズごとの追加破壊 */
+
+body.phase2 nav {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+body.phase3 img {
+  filter: invert(1) contrast(3);
+}
+
+body.phase4 {
+  animation: screenBreak 0.08s infinite;
+}
+body.phase4 a {
+  display: none;
+}
+/* =========================
+   At-ATT → フェーズ連動（追加分）
+========================= */
+
+/* フェーズ進行をAt-ATTに紐付け */
+body:has(#at-att:target) {
+  animation: phaseAuto 6s steps(4) forwards;
+}
+
+@keyframes phaseAuto {
+  0%   { filter: none; }
+  25%  { filter: contrast(1.2); }
+  50%  { filter: contrast(2) brightness(0.8); }
+  75%  { filter: contrast(3) brightness(0.6) saturate(0.5); }
+  100% { filter: contrast(5) brightness(0.4) invert(1); }
+}
+
+/* =========================
+   フェーズと既存演出の同期
+========================= */
+
+/* Phase2相当：ナビ破壊 */
+body:has(#at-att:target) nav {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* Phase3相当：画像崩壊 */
+body:has(#at-att:target) img {
+  filter: invert(1) contrast(3);
+}
+
+/* Phase4相当：完全崩壊 */
+body:has(#at-att:target) {
+  animation: screenBreak 0.08s infinite;
+}
+
+body:has(#at-att:target) a {
+  display: none;
+}
+
+/* =========================
+   既存グリッチとの干渉防止
+========================= */
+
+/* 多重animation競合を回避 */
+#at-att:target {
+  animation:
+    glitchEnter 0.5s,
+    subtleGlitch 2s infinite;
+}
+
+/* =========================
+   禁忌とフェーズの統合
+========================= */
+
+body:has(.forbidden[open]) {
+  animation: screenBreak 0.05s infinite;
+  filter: contrast(2) brightness(0.6);
+}
+
+/* 禁忌時はAt-ATTより優先 */
+body:has(.forbidden[open]) a {
+  display: none;
+}
+
+body:has(.forbidden[open]) nav {
+  display: none;
+}
+
+/* =========================
+   最終ノイズ強化
+========================= */
+
+body:has(#at-att:target)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(255,0,0,0.03);
+  animation: noisePulse 0.5s infinite;
+}
+
+@keyframes noisePulse {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* =========================
+   禁忌：S_TT侵食（赤色特化）
+========================= */
+
+/* ベース：画面覆う（赤寄り） */
+#a-s_tt .forbidden[open]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999999;
+  pointer-events: none;
+
+  background: rgba(20,0,0,0.95);
+}
+
+/* 文字侵食（A-S_TT） */
+#a-s_tt .forbidden[open]::after {
+  content:
+    "A-S_TT A-S_TT A-S_TT A-S_TT A-S_TT A-S_TT "
+    "A-S_TT A-S_TT A-S_TT A-S_TT A-S_TT A-S_TT "
+    "A-S_TT A-S_TT A-S_TT A-S_TT A-S_TT A-S_TT ";
+
+  position: fixed;
+  bottom: -100%;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  z-index: 99999999;
+
+  font-family: monospace;
+  font-size: 4vw;
+  font-weight: bold;
+  white-space: pre-wrap;
+
+  color: #ff2200;
+
+  animation: riseSTT 5s linear infinite,
+             glitchSTT 0.06s infinite;
+}
+
+/* 上昇（ATより速い＝攻撃的） */
+@keyframes riseSTT {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-180%); }
+}
+
+/* 赤グリッチ（より暴れる） */
+@keyframes glitchSTT {
+  0% {
+    transform: translate(0,0);
+    text-shadow: 3px 0 #ff0000, -3px 0 #ff8800;
+  }
+  25% {
+    transform: translate(-8px,4px);
+  }
+  50% {
+    transform: translate(8px,-4px);
+  }
+  75% {
+    transform: translate(-5px,-6px);
+  }
+  100% {
+    transform: translate(0,0);
+  }
+}
+
+/* =========================
+   A-S_TT侵食システム（明るめ版）
+========================= */
+
+/* 発動 */
+#a-s_tt:target {
+  animation: sttEnter 0.4s ease;
+  background: #fff5f5 !important;
+  color: #aa0000 !important;
+}
+
+/* 全体色（明るい赤寄り） */
+body:has(#a-s_tt:target) {
+  background: #fff0f0;
+  color: #660000;
+  filter: none;
+}
+
+/* ほんのり赤フィルタ（軽め） */
+body:has(#a-s_tt:target)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(255,0,0,0.05);
+}
+
+/* 軽い揺れ（酔わないレベル） */
+body:has(#a-s_tt:target) {
+  animation: sttShake 0.5s infinite;
+}
+
+@keyframes sttShake {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(1px,-1px); }
+  100% { transform: translate(0,0); }
+}
+
+/* テキスト演出（読みやすさ優先） */
+#a-s_tt:target p {
+  opacity: 1;
+  letter-spacing: 0.03em;
+}
+
+/* タイトルだけ強調 */
+#a-s_tt:target h2 {
+  color: #ff0000;
+  text-shadow: 0 0 6px rgba(255,0,0,0.6);
+}
+
+/* 軽い警告テキスト */
+#a-s_tt:target h2::after {
+  content: "CALAMITY ACTIVE";
+  display: block;
+  font-size: 0.6em;
+  color: #cc0000;
+  opacity: 0.7;
+}
+
+/* ナビは残す（弱体化だけ） */
+body:has(#a-s_tt:target) nav {
+  opacity: 0.8;
+  pointer-events: auto;
+}
+
+/* フェーズも軽め */
+body:has(#a-s_tt:target) {
+  animation: sttPhaseLight 5s linear forwards;
+}
+
+@keyframes sttPhaseLight {
+  0%   { filter: none; }
+  100% { filter: saturate(1.2) contrast(1.1); }
+}
+
+/* 登場演出（軽量） */
+@keyframes sttEnter {
+  0% {
+    transform: scale(1.05);
+    filter: brightness(1.5);
+  }
+  100% {
+    transform: scale(1);
+    filter: none;
+  }
+}
+
+
+/* =========================
+   KF-SK_TT 表示時（通常発動）
+========================= */
+
+#kf-sk_tt {
+  animation: kfFadeIn 0.5s ease;
+  background: #120500;
+  color: #ffd2c2;
+  border: 1px solid #5a1a00;
+}
+
+@keyframes kfFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 開いた時だけ発動 */
+#kf-sk_tt:target {
+  animation: kfEnter 0.4s ease;
+}
+
+/* 軽い人格ズレ */
+#kf-sk_tt:target h2 {
+  position: relative;
+  text-shadow:
+    2px 0 #ff5a2a,
+   -2px 0 #552200;
+}
+
+/* 元人格の残骸 */
+#kf-sk_tt:target h2::before {
+  content: "KF_TT";
+  position: absolute;
+  left: -2px;
+  top: 0;
+  color: #ffffff;
+  opacity: 0.25;
+}
+
+/* 侵食後 */
+#kf-sk_tt:target h2::after {
+  content: "SK_TT";
+  position: absolute;
+  left: 2px;
+  top: 0;
+  color: #ff5a2a;
+  opacity: 0.8;
+}
+
+/* 微妙な違和感だけ出す */
+@keyframes kfEnter {
+  0%   { transform: scale(1) skew(0deg); }
+  30%  { transform: scale(1.02) skew(3deg); }
+  60%  { transform: scale(0.98) skew(-3deg); }
+  100% { transform: scale(1) skew(0deg); }
+}
+
+/* 本文に軽い揺れ（やりすぎない） */
+#kf-sk_tt:target p {
+  animation: kfTextNoise 2s infinite;
+}
+
+@keyframes kfTextNoise {
+  0%,100% { letter-spacing: normal; }
+  50% { letter-spacing: 0.05em; }
+}
+/* =========================
+   KF-SK_TT 禁忌（人格崩壊）
+========================= */
+#kf-sk_tt .forbidden[open]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(40, 10, 0, 0.95);
+  z-index: 999999;
+
+  animation: kfShake 0.1s infinite;
+}
+
+#kf-sk_tt .forbidden[open]::after {
+  content:
+    "I AM NOT ME"
+    "\A I AM NOT ME"
+    "\A I AM NOT ME"
+    "\A I'M  V�∫OIdddd��D";
+
+  white-space: pre;
+
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 0%);
+
+  text-align: center;
+
+  font-size: 3vw;
+  font-family: monospace;
+  color: #ff5a2a;
+
+  z-index: 99999999;
+
+  animation: kfBreak 0.08s infinite;
+}
+
+/* 全体崩壊 */
+body:has(#kf-sk_tt .forbidden[open]) {
+  filter: contrast(1.8) brightness(0.7);
+}
+
+/* 揺れ */
+@keyframes kfShake {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(3px,-3px); }
+  50% { transform: translate(-3px,3px); }
+  75% { transform: translate(2px,-2px); }
+  100% { transform: translate(0,0); }
+}
+
+/* 点滅 */
+@keyframes kfBreak {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+/* UI崩壊 */
+body:has(#kf-sk_tt .forbidden[open]) nav {
+  display: none;
+}
+
+body:has(#kf-sk_tt .forbidden[open]) img {
+  transform: scaleX(-1);
+}
+#kf-sk_tt .forbidden {
+  overflow: visible !important;
+}
+#kf-sk_tt .forbidden[open]::after {
+  z-index: 2147483647;
+}
+#kf-sk_tt .forbidden[open] {
+  position: relative;
+}
+</style>
+</head>
+<body id="top">
+
+<header>
+<h1>とある科学の機械人形 キャラクター百科</h1>
+</header>
+
+<div class="container">
+  <nav>
+  <h2>目次</h2>
+  <h2>キャラクター</h2>
+  <a href="#misaka">御坂美琴</a>
+  <a href="#sisters">妹達</a>
+  <a href="#kuroko">白井黒子</a>
+  <a href="#kamijou">上条当麻</a>
+  <a href="#shion">紫音</a>
+  <a href="#ranmu">藍沢蘭夢</a>
+  <a href="#hiromi">風澤宏美</a>
+  <a href="#touya">新崎燈屋</a>
+  <a href="#reira">椎良木麗良</a>
+  <a href="#yayo">奈瀬八生</a>
+  <a href="#nitro">NITRO</a>
+  <a href="#melodio">メロディオ・クリスマス</a>
+  <a href="#meteorite">メテオライト・ホワイトデー</a>
+  <a href="#valentine">スターシルバー・ヴァレンタイン</a>
+  <a href="#newyear">フラッシュ・ニューイヤー</a>
+
+  <h2>組織・設定</h2>
+  <a href="#nose">NOSE</a>
+  <a href="#plan">天地返し計画</a>
+  <h2>ボスキャラ</h2>
+  <a href="#at-att">At-ATT_</a>
+  <a href="#a-s_tt">A-S_TT</a>
+  <a href="#kf-sk_tt">KF-SK_TT</a>
+</nav>
+
+  <main>
+  <!-- 御坂美琴 -->
+<section id="misaka" class="char-card">
+  <img src="misaka.jpg" alt="御坂美琴">
+  <h2>御坂美琴（みさか みこと）</h2>
+
+  <p>常盤台2年 レベル5</p>
+  <p>[無視すんなやゴラァァァ!!]</p>
+
+  <details>
+    <summary>性格・言動</summary>
+    <p>勝ち気で短気、直情的で体が先に動くタイプ。正義感が強く、面倒事にも巻き込まれることが多い。お嬢様学校出身でも行動は荒っぽく、気さくで活発。可愛いもの好き。物の言い方は基本女の子らしい。</p>
+  </details>
+
+  <details>
+    <summary>言葉遣い・呼び方</summary>
+    <p>基本はタメ口。敬語は状況によって使うが親しい人には砕けた話し方。黒子からは「お姉様」と呼ばれることが多い。</p>
+  </details>
+
+  <details>
+    <summary>対人関係</summary>
+    <p>自分の意思やプライドが強いが、仲間想いで助けを求められれば行動するタイプ。上条当麻には初めライバル心だが、徐々に特別な感情を抱く描写あり。妹達（シスターズ）とは複雑な感情を抱くきっかけとなる事件が多い。</p>
+  </details>
+
+  <details>
+    <summary>能力・形態</summary>
+    <p>Esper レベル5。能力名：超電磁砲 Railgun — 電気・磁力操作能力。バトルでは磁力・電磁力・電気刺激など汎用性高い電撃系能力を駆使。</p>
+  </details>
+
+  <a class="back-to-top" href="#top">▲目次に戻る</a>
+</section>
+
+    <!-- 妹達 -->
+<section id="sisters" class="char-card">
+  <img src="https://via.placeholder.com/120" alt="妹達">
+  <h2>妹達（シスターズ）</h2>
+	<p>クローン体 ？年</p>
+	<p>[私達は ひとつに繋がっている]</p>
+  <details>
+    <summary>性格・言動</summary>
+    <p>御坂美琴のクローン体で、基本無表情、口調は簡潔、集団で情報を共有する。個体差は薄い。</p>
+  </details>
+
+  <details>
+    <summary>言葉遣い・呼び方</summary>
+    <p>「〜だ」「〜である」など簡潔型。個別の愛称や情緒的呼び方は基本ない。</p>
+  </details>
+
+  <details>
+    <summary>能力・形態</summary>
+    <p>Esper レベル2〜3 程度の電撃系能力者（欠陥電気）。20,000体以上が存在し、「ミサカネットワーク」で脳を連結している。</p>
+  </details>
+
+  <a class="back-to-top" href="#top">▲目次に戻る</a>
+</section>
+
+<section id="kuroko" class="char-card">
+  <img src="https://via.placeholder.com/120" alt="白井黒子">
+  <h2>白井黒子（しらい くろこ）</h2>
+	<p>常盤台 1年</p>
+	<p>[お姉様の令なら 例え火の中 水の中!!]</p>
+  <details>
+    <summary>性格・言動</summary>
+    <p>一見優等生・礼儀正しい言動だが、御坂美琴に対しては過剰なまでに好意的で、親密アプローチも辞さない。性格に正義感もあり、風紀委員（Judgment）として仕事も真面目にこなす。</p>
+  </details>
+
+  <details>
+    <summary>言葉遣い・呼び方</summary>
+    <p>基本的に丁寧で文語的な話し方。御坂美琴に対しては「お姉様」と呼び、特別に丁寧かつ崇拝的。上条当麻にはしばしばライバル視して「猿（Ape）」的な呼び方をすることもある。</p>
+  </details>
+
+  <details>
+    <summary>対人関係</summary>
+    <p>美琴とは宿命的な関係で、助け合いながらも度々衝突・からかいがある。</p>
+  </details>
+
+  <details>
+    <summary>能力・形態</summary>
+    <p>Esper レベル4。能力名：空間移動（Teleport） — 瞬間移動系能力。Judgementの活動をしながら戦うことが多い。</p>
+  </details>
+
+  <a class="back-to-top" href="#top">▲目次に戻る</a>
+</section>
+
+    <!-- 上条当麻 -->
+<section id="kamijou" class="char-card">
+  <img src="https://via.placeholder.com/120" alt="上条当麻">
+  <h2>上条当麻（かみじょう とうま）</h2>
+  <p>高校1年</p>
+  <p>[これ以上 彼女たちに触るな]</p>
+
+  <details>
+    <summary>性格・言動</summary>
+    <p>一見怠惰で気だるく、面倒事からは逃げたいが、他人の困り事を見逃せない強い性善感を持つ。</p>
+  </details>
+
+  <details>
+    <summary>言葉遣い・呼び方</summary>
+    <p>基本は普通の男子高校生口調。「俺」など。</p>
+  </details>
+
+  <details>
+    <summary>能力</summary>
+    <p>Imagine Breaker（幻想殺し）。右手で触れた対象の超自然系作用を無効化。戦闘力は低いが不幸体質を伴う。</p>
+  </details>
+
+  <a class="back-to-top" href="#top">▲目次に戻る</a>
+</section>
+    <!-- 紫音 -->
+<section id="shion" class="char-card">
+  <img src="https://via.placeholder.com/120" alt="紫音">
+  <h2>紫音（しおん）</h2>
+  <p>社会人(機械) 何でも屋</p>
+  <p>[ふーん   ...で？]</p>
+
+  <details>
+    <summary>性格・言動</summary>
+    <p>怠け者であり、いかなる状況でも気分によって行動が変わる、扱いずらい人（機械だけど）。</p>
+  </details>
+
+  <details>
+    <summary>言葉遣い・呼び方</summary>
+    <p>基本的に呼び捨てや軽い口調で話す。真面目になると喋らなくなる。周りからは「紫音」と呼ばれる。ジョークをたまに言う。</p>
+  </details>
+
+  <details>
+    <summary>対人関係</summary>
+    <p>誰とでも対等に語るが、人や価値観を馬鹿にするやつがいると拳が出ることがある。</p>
+  </details>
+
+  <details>
+    <summary>能力・形態</summary>
+    <p>Esper? レベルInfinity。能力名 ???(エディット) — なんでもできる（自己制限付き）。日常生活でよく使う。努力で身につけた能力。</p>
+  </details>
+
+  <a class="back-to-top" href="#top">▲目次に戻る</a>
+</section>
+
+<!-- 藍沢蘭夢 -->
+<section id="ranmu" class="char-card">
+  <img src="https://via.placeholder.com/120" alt="藍沢蘭夢">
+  <h2>藍沢蘭夢（あいざわ らんむ）</h2>
+  <p>常盤台特別クラス 1年</p>
+  <p>[こんなクソ実験 被験者か可哀想で仕方ないわ!!]</p>
+
+  <details>
+    <summary>性格・言動</summary>
+    <p>みたらし団子狂。元気で接しやすい言葉遣い。</p>
+  </details>
+
+  <details>
+    <summary>言葉遣い・呼び方</summary>
+    <p>大体だれにでも「●●ちゃん」と呼ぶ（男には●●さん、上条当麻には女たらし、紫音にはサイコと呼ぶ）。大体、風澤宏美と一緒にいる。</p>
+  </details>
+
+  <details>
+    <summary>対人関係</summary>
+    <p>友達が非常に多く、御坂美琴や白井黒子から「フレンドモンスター」と評価されている。白井黒子と仲が良い。</p>
+  </details>
+
+  <details>
+    <summary>能力・形態</summary>
+    <p>Esper レベル3。能力名 八百神(ゴッドレス) — 物や物質、人に霊を与えることができる。人に使うと身体強化目的。物や物質に与えると服従させることができる。</p>
+  </details>
+
+  <a class="back-to-top" href="#top">▲目次に戻る</a>
+</section>
+
+<!-- 風澤宏美 -->
+<section id="hiromi" class="char-card">
+  <img src="https://via.placeholder.com/120" alt="風澤宏美">
+  <h2>風澤宏美（ふうざわ ひろみ）</h2>
+  <p>常盤台特別クラス 1年</p>
+  <p>[もう 誰も失いたくないから]</p>
+
+  <details>
+    <summary>性格・言動</summary>
+    <p>真面目な中学生。内気で時々自虐的発言がある。</p>
+  </details>
+
+  <details>
+    <summary>言葉遣い・呼び方</summary>
+    <p>蘭夢には「蘭ちゃん」と呼ぶ。他は基本苗字+さん。</p>
+  </details>
+
+  <details>
+    <summary>対人関係</summary>
+    <p>蘭沢蘭夢とは幼なじみで唯一の親友。新たな出会いを求めて蘭夢と一緒にいる。</p>
+  </details>
+
+  <details>
+    <summary>能力・形態</summary>
+    <p>Esper レベル4。能力名 気体変動(エアロニムス) — 気体を操る、生成可能。移動や日常生活に役立つ。酸素を生み出せるため毒や宇宙・水中でも生存可能。</p>
+  </details>
+
+  <details>
+    <summary>能力進化</summary>
+    <p><strong>初期状態：</strong>基本的な気体操作。気体生成は不可。</p>
+    <p><strong>Act2：</strong>気体を生成可能になり、応用範囲が広がる。</p>
+    <p><strong>Act3：</strong>質量無視で自在に制御可能。物体への応用もOK。</p>
+    <p><strong>ActOver（暴走形態）：</strong>出力最大化、制御不能。日常使用不可。</p>
+    <p><strong>レクイエム（最終進化）：</strong>理論上ほぼ無限の能力。制御・応用ともに極致。</p>
+  </details>
+
+  <a class="back-to-top" href="#top">▲目次に戻る</a>
+</section>
+
+<!-- 新崎燈屋 -->
+<section id="touya" class="char-card">
+  <img src="https://via.placeholder.com/120" alt="新崎燈屋">
+  <h2>新崎燈屋（しんざき とうや）</h2>
+  <p>高校1年</p>
+  <p>[なんだ？ ゴミを見る目をして]</p>
+
+  <details>
+    <summary>性格・言動</summary>
+    <p>マイペースで自由奔放。他人には考えられないような作戦や思考が多々見られる。</p>
+  </details>
+
+  <details>
+    <summary>言葉遣い・呼び方</summary>
+    <p>基本呼び捨て。「おっす〜」「●●じゃね？」的な口調。</p>
+  </details>
+
+  <details>
+    <summary>対人関係</summary>
+    <p>上条当麻の同級生。基本1人行動だが、上条当麻が付きまとうこともある。</p>
+  </details>
+
+  <details>
+    <summary>能力・形態</summary>
+    <p>Esper レベル6。能力名 イマジナリクション — 幻想（または創作）の能力や生物を操る。</p>
+  </details>
+
+  <a class="back-to-top" href="#top">▲目次に戻る</a>
+</section>
+
+<!-- 椎良木麗良 -->
+<section id="reira" class="char-card">
+  <img src="https://via.placeholder.com/120" alt="椎良木麗良">
+  <h2>椎良木 麗良（しいらぎ れら）</h2>
+  <p>川下中学1年生</p>
+  <p>[黙ってください  うるさいてす]</p>
+
+  <details>
+    <summary>性格・言動</summary>
+    <p>無口すぎて時々脈を計らないと生存が心配されるレベルで静か。</p>
+  </details>
+
+  <details>
+    <summary>能力・形態</summary>
+    <p>
+      能力：レベル0「鏡写し（Mirrord）」<br>
+      平行世界を渡ることができるが測定には一切反応しないためレベル0判定。<br>
+      自身は平行世界を含めて1人しか存在せず自由に行き来できる。<br>
+      ただし「同一存在同士が接触すると記録・存在ごと消滅する（記憶のみ残る）」という危険な特性を持つ。
+    </p>
+  </details>
+
+  <details>
+    <summary>所属</summary>
+    <p>ジャッジメント破局支部（現在ワンオペ状態）</p>
+    <p>元々複数メンバーがいたが、存在感の薄さにより自然消滅的に解散された。</p>
+  </details>
+
+  <details>
+    <summary>特記事項</summary>
+    <p>
+      上条当麻は何故か強く認識できる例外存在。<br>
+      御坂美琴の前では存在感を強くしようとするが、直後に薄れてしまうため諦め気味。<br>
+      現在は“御坂サイドのモブ”として扱われている。
+    </p>
+  </details>
+
+  <a class="back-to-top" href="#top">▲目次に戻る</a>
+</section>
+
+<!-- 奈瀬八生 -->
+<section id="yayo" class="char-card">
+  <img src="https://via.placeholder.com/120" alt="奈瀬八生">
+  <h2>奈瀬 八生（ないせ やよい）</h2>
+  <p>常盤台中学教員 兼 学園都市警備委員</p>
+  <p>[大人が子供に意地悪してんしゃないわよ‪💢]</p>
+
+  <details>
+    <summary>性格・言動</summary>
+    <p>無口だが不思議と魅力がある。</p>
+    <p>銃マニアであり、戦闘時以外は淡々としている。</p>
+  </details>
+
+  <details>
+    <summary>能力・戦闘</summary>
+    <p>能力：レベル0（能力なし）</p>
+    <p>
+      戦闘時はショットガンを使用し、世界でも珍しいカスタム仕様武器を扱う。<br>
+      コッキングハンドルをアサルトライフル型に改造し、マガジンも無理矢理移植。<br>
+      アサルトライフル弾を複数装填して発射するなど構造的に異常な武装を使用。
+    </p>
+  </details>
+
+  <details>
+    <summary>武器保有</summary>
+    <p>
+      多数の武器を所持しており、やばいものでは核爆弾まで保有している。<br>
+      ただし本人曰く「酔った勢いで買って置き場に困っただけ」とのこと。
+    </p>
+  </details>
+
+  <details>
+    <summary>戦闘状態</summary>
+    <p>
+      普段は静かな教師だが、本気になるとレベル5級戦力に到達する。<br>
+      冷静な判断と異常な火力運用により、戦場そのものを処理する存在となる。
+    </p>
+  </details>
+
+  <a class="back-to-top" href="#top">▲目次に戻る</a>
+</section>
+
+<!-- NITRO -->
+<section id="nitro" class="char-card">
+  <img src="https://via.placeholder.com/120" alt="NITRO">
+  <h2>シスターズ識別番号 NITRO（キャンセルナンバー）</h2>
+  <p>シスターズ派生個体（ミサカネットワーク外）</p>
+  <p>[お姉様あああああああああああ]</p>
+
+  <details>
+    <summary>存在情報</summary>
+    <p>
+      シスターズの1人だがミサカネットワークには所属していない。<br>
+      20001号（打ち止め）製造後に極秘裏に開発された個体であり、識別ナンバーはNITRO。
+    </p>
+  </details>
+
+  <details>
+    <summary>能力</summary>
+    <p>
+      レベル0「不可欠陥電気」<br>
+      電気系能力の欠陥現象を扱うが制御不安定であり、予測不能な挙動を示す。
+    </p>
+  </details>
+
+  <details>
+    <summary>特性</summary>
+    <p>
+      シスターズでありながらネットワークに接続されていない孤立個体。<br>
+      周囲からは「キャンセルナンバー」と呼ばれている。
+    </p>
+  </details>
+
+  <details>
+    <summary>生活</summary>
+    <p>
+      御坂美琴の寮に同居しているがベッドが足りず床で寝ている。<br>
+      本人はそれを気にしておらず、むしろ“見上げられる位置にいること”を好んでいる。
+    </p>
+    <p>
+      いわばシスターズ版・白井黒子のようなポジション。
+    </p>
+  </details>
+
+  <a class="back-to-top" href="#top">▲目次に戻る</a>
+</section>
+
+<!-- メロディオ・クリスマス -->
+
+<section id="melodio" class="char-card">
+
+  <img src="https://via.placeholder.com/120" alt="メロディオ・クリスマス">
+
+  <h2>メロディオ・クリスマス</h2>
+
+  <p>暗部組織 NOSE 幹部</p>
+
+  <p>[これで私の 私だけの理想郷が完成するのよ!!]</p>
+  <p>[この理想郷に 貴方の存在は要らないのよ]</p>
+
+  <details>
+
+    <summary>性格・言動</summary>
+
+    <p>
+
+      残忍で冷酷な判断を下すが、仲間に対しては一定の情を持つ。<br>
+
+      しかし気に食わないと判断すれば仲間であっても排除対象となる。
+
+    </p>
+
+  </details>
+
+  <details>
+
+    <summary>能力</summary>
+
+    <p>
+
+      スタンド能力「Reset Reload Rebild Reverse Hell Error VideomemoryHack Endless Null（通称：R5Heven）」を所持。<br>
+
+      別世界へ転移した際に獲得した能力であり、詳細な挙動は不明。
+
+    </p>
+
+  </details>
+
+  <details>
+
+    <summary>状態</summary>
+
+    <p>
+
+      学園都市より最重要危険人物として指名手配されている。<br>
+
+      懸賞金は極めて高額だが、捕縛例は存在しない。
+
+    </p>
+
+  </details>
+
+  <details>
+
+    <summary>特記事項</summary>
+
+    <p>
+
+      戦況や状況に応じて敵対・協力の立場を変える不定存在</p>
+
+  </details>
+  <details>
+  <summary>幹部間関係</summary>
+  <p>
+    幹部同士は同級生であり、非常に高い信頼関係で結ばれている。<br>
+    固く強い絆を持ち、いかなる状況でも仲間を切り捨てることはない。
+  </p>
+</details>
+
+  <a class="back-to-top" href="#top">▲目次に戻る</a>
+
+</section>
+
+<!-- メテオライト・ホワイトデー -->
+<section id="meteorite" class="char-card">
+  <img src="https://via.placeholder.com/120" alt="メテオライト・ホワイトデー">
+  <h2>メテオライト・ホワイトデー</h2>
+  <p>暗部組織 NOSE 幹部</p>
+  <p>[ごめん....ガム、切れた]</p>
+
+	<details>
+  <summary>性格・言動</summary>
+  <p>
+    よく喋る人物を好む傾向があり、自身も軽快に言葉を発する。<br>
+    特にボスであるメロディオ・クリスマスに対して強い好意を持つ。<br>
+    敵味方の立場が安定せず、その場の状況や気分によって行動が変化する。
+	  </p>
+	</details>
+
+  <details>
+    <summary>能力</summary>
+    <p>
+      能力「Fatal_ Increase」<br>
+      不完全な増殖能力を持つ。<br>
+      一度増殖した個体は解除されない限り残り続ける特性を持つ。
+    </p>
+  </details>
+
+  <details>
+    <summary>特性</summary>
+    <p>
+      常に板ガムを噛んでおり、これが思考および戦闘能力の安定装置となっている。<br>
+      ガムが切れると戦闘力および戦闘IQが著しく低下する。
+    </p>
+  </details>
+
+  <details>
+    <summary>特記事項</summary>
+    <p>
+      増殖体の管理状態や数は不明。<br>
+      状況によっては単独での対処が不可能になる危険性がある。
+    </p>
+  </details>
+
+  <a class="back-to-top" href="#top">▲目次に戻る</a>
+</section>
+
+<!-- スターシルバー・ヴァレンタイン -->
+<section id="valentine" class="char-card">
+  <img src="https://via.placeholder.com/120" alt="スターシルバー・ヴァレンタイン">
+  <h2>スターシルバー・ヴァレンタイン</h2>
+  <p>暗部組織 NOSE 幹部</p>
+  <p>[NTRこそ至高!!]</p>
+
+  <details>
+    <summary>性格・言動</summary>
+    <p>
+      恋愛に関して異常な熱量を持つ熱血型。<br>
+      特に歪んだ関係性を好む傾向がある。<br>
+      一度恋愛の話題になると制御不能となり、長時間暴走状態に入る。
+    </p>
+  </details>
+
+  <details>
+    <summary>能力</summary>
+    <p>
+      スタンド能力「氷の騎士（アイスナイト）」を所持。<br>
+      詳細な能力は不明だが、戦闘において高い制圧力を持つ。
+    </p>
+  </details>
+
+  <details>
+    <summary>特性</summary>
+    <p>
+      恋愛の話題がトリガーとなり、「ヴァレンタイン恐怖症」と呼ばれる暴走状態に突入する。<br>
+      この状態は半日ほど継続し、周囲への影響も大きい。
+    </p>
+  </details>
+
+  <details>
+    <summary>立ち位置</summary>
+    <p>
+      基本はNOSE側の幹部として行動するが、興味や感情次第で敵味方の区別が曖昧になる。<br>
+      特定の人間関係や恋愛構図に強く介入する傾向がある。
+    </p>
+  </details>
+
+  <a class="back-to-top" href="#top">▲目次に戻る</a>
+</section>
+
+<!-- NOSE -->
+<section id="nose" class="setting-card">
+  <h2>暗部組織 NOSE</h2>
+  <p>学園都市の裏側で活動する暗部組織の一つ。</p>
+
+  <h3>構成</h3>
+  <p>
+    上層部は全員スタンド能力者で構成されている。<br>
+    通常の能力者とは異なる系統の力を持ち、戦闘・干渉能力ともに極めて高い。
+  </p>
+
+  <h3>特徴</h3>
+  <p>
+    メンバーごとに能力特性・行動原理が大きく異なり、統一性は低い。<br>
+    そのため組織としての動きは不規則かつ予測困難。
+  </p>
+
+  <h3>備考</h3>
+  <p>
+    構成員の多くが敵味方の立場を固定しない傾向を持つ。<br>
+    単独行動が多く、組織としての全体像は把握されていない。<br>
+
+	<h3>幹部間関係</h3>
+  <p>
+    幹部同士は同級生であり、非常に高い信頼関係で結ばれている。<br>
+    固く強い絆を持ち、いかなる状況でも仲間を切り捨てることはない。
+  </p>
+	 <details>
+  <summary>幹部間関係（詳細）</summary>
+  <p>
+    ・メテオライト・ホワイトデー → メロディオ・クリスマスに対して強い好意を持つ。<br>
+    ・スターシルバー・ヴァレンタインとフラッシュ・ニューイヤーは幼なじみ。<br>
+    ・フラッシュ・ニューイヤーは言語障害および難聴を抱えているが、その事実を把握しているのはスターシルバー・ヴァレンタインのみ。
+  </p>
+</details>
+
+  <a class="back-to-top" href="#top">▲目次に戻る</a>
+</section>
+
+<!-- フラッシュ・ニューイヤー -->
+<section id="newyear" class="char-card">
+  <img src="https://via.placeholder.com/120" alt="フラッシュ・ニューイヤー">
+  <h2>フラッシュ・ニューイヤー</h2>
+  <p>暗部組織 NOSE 幹部</p>
+  <p>[……（ノートに何かを描いている）]</p>
+
+  <details>
+    <summary>性格・言動</summary>
+    <p>
+      会話よりもイラストを描くことを好む女子中学生。<br>
+      基本的に発言は少なく、他者との意思疎通は脳波による内部通信で行う。<br>
+      描いている内容は会話や感情と無関係であり、意図は不明。
+    </p>
+  </details>
+
+  <details>
+    <summary>能力</summary>
+    <p>
+      スタンド能力「ネメシスプロミス・アイズオブヘブン」<br>
+      “概念に編集を加える程度の能力”を持つ。<br>
+      対象の前提や常識そのものを書き換えることが可能。
+    </p>
+  </details>
+
+  <details>
+    <summary>特性</summary>
+    <p>
+      「当たり前」を改変することで戦況を一方的に変化させる。<br>
+      能力の性質上、対処が極めて困難。
+    </p>
+  </details>
+
+  <details>
+    <summary>立ち位置</summary>
+    <p>
+      NOSE幹部として行動するが、他メンバー同様に敵味方の立場は不安定。<br>
+      状況や判断に応じて行動が変化する。
+    </p>
+  </details>
+	<details>
+  <summary>補足</summary>
+  <p>ワンク!!ネタバレ注意!!</p>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <p>
+    難聴という特性を抱えながらも、自分なりの方法で周囲と関わろうとする努力家。<br>
+    根は非常に素直で優しい性格をしている。
+  </p>
+</details>
+  <a class="back-to-top" href="#top">▲目次に戻る</a>
+</section>
+
+<!-- 天地返し計画 -->
+<section id="plan" class="setting-card">
+  <h2>天地返し計画 / 世界再生計画</h2>
+  <p>人類を一掃し、地球・世界を本来あるべき姿へ再生させる計画。</p>
+  <h3>詳細</h3>
+  <p>さまざまな能力者のクローンを作成、強化、洗脳し服従させ、人類と戦わせて一掃させる計画。</p>
+  <h3>発案者</h3>
+  <p>静・邏絃（ジャク・ライト）博士。レベル6の化合生成(ミックスサモン)能力者で、科学者の中の特異点。</p>
+  <a class="back-to-top" href="#top">▲目次に戻る</a>
+	</section>
+  <!-- At-ATT_ -->
+<section id="at-att" class="setting-card">
+<h1 class="app-title glitch-text">
+</h1>
+  <h2>At-ATT_</h2>
+  <p>分類：世界外生命体</p>
+
+  <details>
+    <summary>概要</summary>
+    <p>
+      突如学園都市に終焉をもたらすため出現した存在。<br>
+      中身を見た者は存在せず、仮に視認した場合は記録ごと抹消される。
+    </p>
+  </details>
+
+  <details>
+    <summary>外見</summary>
+    <p>
+      外見はフードを被った人型だが、本体は内部に存在する異形の存在。<br>
+      黒い体を自在に変形させ、外殻の形状を維持している。
+    </p>
+  </details>
+
+  <details>
+    <summary>能力</summary>
+    <p>
+      明確な能力は持たない。<br>
+      しかし基礎戦闘力が異常に高く、さらに体質上、自在な変形が可能なため隙が存在しない。
+    </p>
+  </details>
+
+  <details>
+    <summary>戦闘記録</summary>
+    <p>
+      第七章「終焉の吟」第6話にて姿のみ登場。<br>
+      第27話にて決戦が行われる。<br><br>
+
+      紫音、御坂美琴、メロディオ・クリスマス、メテオライト・ホワイトデー、<br>
+      スターシルバー・ヴァレンタイン、フラッシュ・ニューイヤーを戦闘不能に追い込む。<br><br>
+
+      激戦の末、上条当麻により撃破される。
+    </p>
+  </details>
+
+  <details>
+    <summary>特性</summary>
+    <p>
+      “中身を認識すること自体が許されない”性質を持つ可能性がある。<br>
+      その存在は観測・記録の両面から逸脱している。
+    </p>
+  </details>
+  <details class="forbidden">
+  <summary>禁忌</summary>
+  <p>AT-ATT_</p>
+</details>
+
+  <a class="back-to-top" href="#top">▲目次に戻る</a>
+</section>
+<!-- A-S_TT -->
+<section id="a-s_tt" class="setting-card">
+  <h2>A-S_TT</h2>
+  <p>分類：終焉をもたらす厄災</p>
+
+  <details>
+    <summary>概要</summary>
+    <p>
+      突如学園都市に終焉をもたらしに来た存在。<br>
+      外見的には機械に似ているが、実際のところは不明。
+    </p>
+  </details>
+
+  <details>
+    <summary>外見</summary>
+    <p>
+      機械のような構造を持つ異形の存在。<br>
+      背後に黒い棘状の触手が6本存在する。<br>
+      オレンジ色のヘイローを持ち、神々しさを感じさせる外観をしている。
+    </p>
+  </details>
+
+  <details>
+    <summary>能力</summary>
+    <p>
+      能力は無く、AT-ATT_と同様の性質を持つ。<br>
+      生物学的に共通性が見られるところがある。
+    </p>
+  </details>
+
+  <details>
+    <summary>戦闘記録</summary>
+    <p>
+      第七章「終焉の吟」第6話にて姿のみ登場。<br>
+      第8話から第11話にかけて御坂美琴一行を苦しめた存在。<br><br>
+
+      劇中では白井黒子を圧倒した。
+    </p>
+  </details>
+
+  <details>
+    <summary>特性</summary>
+    <p>
+      見た目は神々しいが、実態は悪魔に等しい存在。
+    </p>
+  </details>
+
+  <details class="forbidden">
+    <summary>禁忌</summary>
+    <p>A-S_TT</p>
+  </details>
+
+  <a class="back-to-top" href="#top">▲目次に戻る</a>
+</section>
+<!-- KF-SK_TT -->
+<section id="kf-sk_tt" class="setting-card">
+  <h2>KF-SK_TT</h2>
+  <p>分類：終焉をもたらす厄災（人型）</p>
+
+  <details>
+    <summary>概要</summary>
+    <p>
+      厄災シリーズ唯一の人型個体。<br>
+      元は研究者「KF_TT」であったが、佐藤綺安子に侵食・融合され変貌した存在。
+    </p>
+  </details>
+
+  <details>
+    <summary>外見</summary>
+    <p>
+      人間の形状を維持しているが、全身の9割が黒い異物に侵食されている。<br>
+      左顔面のみ人間の痕跡が残存している。
+    </p>
+  </details>
+
+  <details>
+    <summary>能力</summary>
+    <p>
+      他の厄災シリーズと同等の災害級能力を保持。<br>
+      人型であることにより戦闘適応力が極めて高い。
+    </p>
+  </details>
+
+  <details>
+    <summary>戦闘記録</summary>
+    <p>
+      第七章「終焉の吟」第2話にて初登場。<br>
+      第6話にて他の厄災シリーズと共に組織図が露見。<br><br>
+
+      第17話にて上条当麻を圧倒するが、<br>
+      御坂美琴とメロディオ・クリスマスの合体技により敗北。
+    </p>
+  </details>
+
+  <details>
+    <summary>特性</summary>
+    <p>
+      自我は存在するが、人格の大半は侵食により崩壊。<br>
+      元の佐藤綺安子の人格は左顔面側に断片的に残存しているのみで、<br>
+      ほとんど機能していない。
+    </p>
+  </details>
+
+  <details class="forbidden">
+    <summary>禁忌</summary>
+    <p>KF-SK_TT</p>
+  </details>
+
+  <a class="back-to-top" href="#top">▲目次に戻る</a>
+</section>
+
+  </main>
+</div>
+<section id="top"></section>
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('ServiceWorker.js')
+    .then(() => console.log('Service Worker registered'));
+}
+</script>
+<div id="phase-controller"></div>
+
+</body>
+</html>

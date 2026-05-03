@@ -1,0 +1,20 @@
+{
+  "name": "とある科学の機械人形",
+  "short_name": "とある科学の機械人形",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f4f4f4",
+  "theme_color": "#0077cc",
+  "icons": [
+    {
+      "src": "icon.jpg",
+      "sizes": "447x427",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "icon.jpg",
+      "sizes": "447x427",
+      "type": "image/jpeg"
+    }
+  ]
+}
